@@ -13,7 +13,7 @@ Inspiración: Flighty (estados y línea de tiempo), tableros "Departures", tarje
 - Proyecto de Stitch: **Landed**, id `16638738770130892187`.
 - Design system: `assets/3e171f69c5414b4790c87b35c9685dca` (creado desde `stitch-design.md`, dispositivo MOBILE).
 
-Las capturas y el HTML de este repositorio son la **versión corregida** y la fuente de verdad visual. Stitch todavía guarda la versión generada original: `edit_screens` respondió que aplicó las correcciones, pero no persistió ni el HTML ni la captura (ver Pendientes). Las capturas corregidas se renderizan desde [screens/html/](screens/html/) con Chrome headless a 390 px de ancho y escala 2.
+**Decisión (ADR-004, 26 nov 2026):** las capturas y el HTML de este repositorio son la fuente de verdad visual; Flutter se construye desde ellos y desde [stitch-design.md](stitch-design.md). Stitch queda como herramienta de generación inicial y guarda la versión original, sin corregir: `edit_screens` respondió que aplicó las correcciones, pero no persistió ni el HTML ni la captura, y `update_screen` exige la captura en base64 dentro de la llamada. Las capturas corregidas se renderizan desde [screens/html/](screens/html/) con Chrome headless a 390 px de ancho y escala 2.
 
 | Pantalla | Id de Stitch | Captura | Qué muestra |
 |---|---|---|---|
@@ -42,5 +42,5 @@ Las capturas y el HTML de este repositorio son la **versión corregida** y la fu
 
 ## Pendientes
 
-- **Persistir en Stitch**: `edit_screens` no guardó los cambios y `update_screen` exige el HTML y la captura en base64 dentro de la llamada (captura de 175–440 KB), así que el proyecto de Stitch sigue con la versión original.
+- Una pantalla nueva se genera en Stitch y después se corrige en `screens/html/`; no se vuelve a sincronizar con Stitch.
 - Stitch deriva sus propios tokens de Material 3 a partir del primary: renderiza el verde como `#61F9B1` y `on_primary` como `#003822`. Cualquier pantalla nueva que se genere en Stitch va a volver a traerlos. En Flutter mandan los hex de [stitch-design.md](stitch-design.md).
