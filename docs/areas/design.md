@@ -13,6 +13,8 @@ Inspiración: Flighty (estados y línea de tiempo), tableros "Departures", tarje
 - Proyecto de Stitch: **Landed**, id `16638738770130892187`.
 - Design system: `assets/3e171f69c5414b4790c87b35c9685dca` (creado desde `stitch-design.md`, dispositivo MOBILE).
 
+Las capturas y el HTML de este repositorio son la **versión corregida** y la fuente de verdad visual. Stitch todavía guarda la versión generada original: `edit_screens` respondió que aplicó las correcciones, pero no persistió ni el HTML ni la captura (ver Pendientes). Las capturas corregidas se renderizan desde [screens/html/](screens/html/) con Chrome headless a 390 px de ancho y escala 2.
+
 | Pantalla | Id de Stitch | Captura | Qué muestra |
 |---|---|---|---|
 | Feed | `60128d740098435c999dc4e943a2d215` | [feed.png](screens/feed.png) | DailyBrief (ofertas sobre 80 %, follow-ups, próxima entrevista), JobCard de Vercel con MatchScore 92 y chips, botones Descartar/Guardar y barra inferior con Feed activo. |
@@ -28,21 +30,17 @@ Inspiración: Flighty (estados y línea de tiempo), tableros "Departures", tarje
 - Los elementos fijos (barra inferior, botones, botón flotante) dejan espacio y no tapan contenido.
 - "Desviado" se muestra en su color sin tono de alarma; en el detalle de oferta, "Inglés C1 ✗" va en gris neutro.
 
+### Correcciones aplicadas (versión del repositorio)
+
+- **Postulaciones**: título "Postulaciones" y destino activo Postulaciones en la barra inferior; encabezado del tablero con "EMPRESA / PUESTO" y "ESTADO / ÚLTIMO" (apilados, igual que las filas); sin etiquetas inventadas junto a la empresa.
+- **Detalle de postulación**: título "Postulación"; etiqueta "ESTADO"; los dos chips "Manual" con el mismo ícono de lápiz; botón "Hacer seguimiento" con ícono de enviar.
+- **Detalle de oferta**: título "Oferta"; fuente en una línea ("vía Remotive · publicada hace 2 d"); "Registrar postulación" con contorno e ícono de lápiz; descripción acortada.
+- **Feed**: un solo título "Feed" con la fecha; DailyBrief "RESUMEN DE HOY" sin hora; "Inglés C1 ✗" y "Descartar" en gris neutro; puesto en una sola línea de título; zona horaria en su propia línea.
+- **Todas**: sin "LIVE", "RADAR ACTIVO", "TWR-01", "ATC-01", "SYNC", "REF", "PRIORIDAD ALTA", "en rampa", "Vector óptimo…", "Google Meet" ni el botón de avatar; "mañana 10:00" en minúscula; sin el toast y el script de demo que traían texto inventado.
+- **Texto ≥ 12px**: el HTML original de Stitch tenía textos de 10–11px (etiquetas, chips, "hace N d") que en las capturas no se notaban; ahora todo usa `label`/`board` (12px) o más.
+- **Colores**: los tokens del HTML usan los hex de [stitch-design.md](stitch-design.md) (`primary` #3DDC97, `on-primary` #0B1220, `on-surface` #E8EEF7, `on-surface-variant` #9AA8BF) en lugar de los derivados de Material 3.
+
 ## Pendientes
 
-Correcciones a pedir en Stitch:
-
-- **Postulaciones**: la barra superior dice "FEED" y la barra inferior marca **Feed** como activo; debe decir "Postulaciones" y marcar Postulaciones.
-- **Postulaciones**: falta la columna "ESTADO" en el encabezado del tablero.
-- **Postulaciones**: etiquetas inventadas junto a la empresa ("LATAM", "ARG", "OFERTA", "FINTECH", "HÍBRIDO", "ASYNCH"). Sobran, y "HÍBRIDO" contradice el foco en remoto; quitarlas.
-- **Detalle de postulación**: el título dice "Detalle De Oferta"; debe decir "Postulación".
-- **Detalle de oferta**: el título dice "Detalle De Oferta" (en Title Case); debe decir "Oferta".
-- **Feed**: "Inglés C1 ✗" va en el rojo de Desviado (#F07178); debe ir en gris neutro, como en el detalle de oferta.
-- **Contenido inventado en todas las pantallas**: "LIVE", "RADAR ACTIVO", "TWR-01", "ATC-01", "SYNC 14:02 UTC", "REF: VCL-809", "PRIORIDAD ALTA", "en rampa", "Vector óptimo para aterrizar este puesto", "Plataforma Google Meet" y el botón de avatar arriba a la derecha (Perfil ya está en la barra inferior). Quitarlo o mantener solo lo que tenga un dato real detrás.
-- **Detalle de postulación**: los dos chips "Manual" usan íconos distintos (lista con lápiz y mano); unificar.
-- **Detalle de oferta**: "Registrar postulación" usa un ícono de marcador con "+", que se confunde con "Guardar"; usar un ícono de lápiz o de registro.
-- **Formato de fechas**: "Mañana 10:00 (UTC-3)" en mayúscula; el design system usa "mañana 10:00".
-
-Nota para Flutter:
-
-- Stitch deriva sus propios tokens de Material 3 a partir del primary: renderiza el verde como `#61F9B1` (medido en las capturas) en lugar de `#3DDC97`, y `on_primary` como `#003822` en lugar de `#0B1220`. En Flutter mandan los hex de [stitch-design.md](stitch-design.md); las capturas sirven para layout y jerarquía, no como fuente de color.
+- **Persistir en Stitch**: `edit_screens` no guardó los cambios y `update_screen` exige el HTML y la captura en base64 dentro de la llamada (captura de 175–440 KB), así que el proyecto de Stitch sigue con la versión original.
+- Stitch deriva sus propios tokens de Material 3 a partir del primary: renderiza el verde como `#61F9B1` y `on_primary` como `#003822`. Cualquier pantalla nueva que se genere en Stitch va a volver a traerlos. En Flutter mandan los hex de [stitch-design.md](stitch-design.md).
