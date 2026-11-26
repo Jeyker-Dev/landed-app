@@ -4,7 +4,7 @@
 
 ## Qué es
 
-Landed es una app personal de teléfono para **buscar trabajo remoto sin perder el día en eso**. Reúne las ofertas de muchas plataformas, muestra solo las que encajan con mi perfil y mis filtros, me asiste para postular y sigue cada postulación leyendo mi email.
+Landed es una app de teléfono para **buscar trabajo remoto sin perder el día en eso**. Reúne las ofertas de muchas plataformas, muestra solo las que encajan con mi perfil y mis filtros, me asiste para postular y sigue cada postulación leyendo mi email.
 
 **Por qué el nombre:** el objetivo no es buscar, es *aterrizar* el trabajo. El nombre habla del resultado, no del proceso.
 
@@ -29,13 +29,13 @@ Nadie junta descubrir + filtrar por perfil + seguir automáticamente desde el em
 
 ## Usuario objetivo
 
-Uso personal: un desarrollador que busca trabajo remoto desde LATAM.
+Nace para uso propio (un desarrollador que busca trabajo remoto desde LATAM), pero se diseña para abrirse al público: cuentas de usuario, datos aislados por usuario y ningún costo que el dueño pague por todos.
 
 ## Fuentes de ofertas (solo vías legales)
 
 - Agregadores remotos con API o RSS: Remotive, Remote OK, We Work Remotely, Himalayas, Arbeitnow.
 - Bolsas de empresas en Greenhouse, Lever y Ashby (APIs públicas por empresa).
-- Alertas por email de LinkedIn e Indeed, leídas desde Gmail. Ninguna de las dos ofrece API pública de búsqueda y su scraping está prohibido por sus términos.
+- Alertas por email de LinkedIn e Indeed, que el usuario reenvía a Landed. Ninguna de las dos ofrece API pública de búsqueda y su scraping está prohibido por sus términos.
 
 ## Módulos (propuestos)
 
@@ -45,9 +45,9 @@ Uso personal: un desarrollador que busca trabajo remoto desde LATAM.
 | Feed de ofertas | Ofertas de todas las fuentes, sin duplicados, con puntaje de compatibilidad. |
 | Filtro "remoto de verdad" | Descarta ofertas remotas restringidas a un país. |
 | Resumen diario | Una notificación con las mejores ofertas del día. |
-| Postulación asistida | CV y carta adaptados con IA a cada oferta; revisión antes de enviar. |
+| Postulación asistida | CV y carta adaptados a cada oferta; revisión antes de enviar. Con IA si el usuario trae su propia API key; sin ella, CV y carta base. |
 | Postulación manual | Registrar postulaciones hechas por mi cuenta en cualquier plataforma. |
-| Seguimiento por email | Lectura de Gmail (solo lectura) para detectar confirmaciones, rechazos y entrevistas. |
+| Seguimiento por email | Cada usuario tiene una dirección propia de Landed y reenvía allí, con un filtro de su correo, las alertas y las respuestas de empresas. Landed detecta confirmaciones, rechazos y entrevistas. |
 | Recordatorios | Aviso de follow-up cuando una postulación no tiene respuesta. |
 | Métricas del embudo | Postulaciones → respuestas → entrevistas → ofertas. |
 
@@ -62,7 +62,8 @@ Uso personal: un desarrollador que busca trabajo remoto desde LATAM.
 - Scraping de plataformas que lo prohíben (LinkedIn, Indeed).
 - Postulación masiva automática sin revisión.
 - Integración con LifeForge, Finance y FunWork en el MVP (opcional, más adelante).
-- Uso multiusuario.
+- Leer el buzón del usuario con la API de Gmail (exige verificación y auditoría anual de Google para apps públicas).
+- Pagar IA para todos los usuarios: cada uno trae su propia API key (opcional).
 
 ## Visión a largo plazo
 
