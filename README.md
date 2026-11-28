@@ -1,17 +1,22 @@
-# landed
+# Landed
 
-Landed: find remote jobs and track applications.
+> Stop searching. Start landing.
 
-## Getting Started
+Android app (Flutter) for finding remote jobs and tracking applications from forwarded email. The backend lives in [landed-api](https://github.com/Jeyker-Dev/landed-api).
 
-This project is a starting point for a Flutter application.
+Product docs (vision, architecture, roadmap and design system) are in [docs/](docs/README.md). Tasks and ADRs live in FunWork (project Landed).
 
-A few resources to get you started if this is your first Flutter project:
+## Development
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Quality checks (the same ones CI runs):
+
+```bash
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+```
