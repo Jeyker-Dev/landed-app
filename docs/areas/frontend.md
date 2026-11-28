@@ -3,7 +3,13 @@
 ## Convenciones
 
 - App Flutter en la raíz de este repositorio, solo Android, organización `com.jeyker`. Estado con Riverpod (`flutter_riverpod`); `main.dart` envuelve la app en `ProviderScope`.
-- Estructura: `lib/app/` para la app (`app.dart`, `theme.dart`, y más adelante el router); las features irán en `lib/features/<feature>/` con `domain`, `data` y `presentation`, como en LifeForge.
+- Estructura: `lib/app/` para la app (`app.dart`, `theme.dart`, `router.dart`), `lib/core/network/` para la capa HTTP y `lib/features/<feature>/` con `domain`, `data` y `presentation`, como en LifeForge.
+- Autenticación y red:
+  - `lib/features/auth/` separa dominio (`AuthTokens`, `AuthStatus`, `AuthFailure`, `TokenStore`, `AuthGateway`), datos (`HttpAuthGateway` con `dio` sobre `/auth/token`, `/auth/refresh` y `/auth/logout`, y `SecureTokenStore` con `flutter_secure_storage`) y presentación (`AuthController` con Riverpod y `LoginScreen`).
+  - `SecureTokenStore` guarda el refresh token antes del access token para evitar reusar un refresh token revocado si la app se cierra entre escrituras.
+  - `lib/core/network/` expone `apiClientProvider` (`Dio` con `AuthInterceptor` y `TokenRefresher`): adjunta el `Bearer`, deduplica refreshes en paralelo ante un 401 y reintenta una sola vez; si el refresh devuelve 401 borra los tokens y redirige a `/login`, mientras que un error de red conserva la sesión.
+  - `lib/app/router.dart` usa `go_router` con redirect reactivo al `authControllerProvider`: `/splash` mientras lee los tokens, `/login` sin sesión y `/` con sesión.
+  - URL base de la API configurable con `--dart-define=API_BASE_URL=<url>`, con default `http://10.0.2.2:8000` (host desde el emulador Android). El manifiesto de `debug` habilita tráfico HTTP plano hacia la API local; en `release` queda bloqueado.
 - Tema "Torre de control" en `lib/app/theme.dart`:
   - `TowerColors` copia los hex de [stitch-design.md](stitch-design.md), incluidos los seis colores de estado de una postulación. Nunca se usan los tokens derivados por Stitch (por ejemplo primary `#61F9B1`).
   - `buildTowerTheme()` arma un `ThemeData` oscuro de Material 3 con esos colores, botones de 48 dp en forma de píldora y radio de 14px en tarjetas e inputs.
@@ -25,8 +31,8 @@ flutter test
 
 | Módulo | Estado |
 |---|---|
-| App y tema | Shell con `ProviderScope`, tema Torre de control y una pantalla de inicio provisoria con el lema. |
-| Login | Pendiente (Fase 0, tarea "Login en la app contra landed-api"). |
+| App y tema | Shell con `ProviderScope`, tema Torre de control y router de sesión (`go_router`). |
+| Login | Hecho (Fase 0): pantalla de login contra `landed-api`, almacenamiento seguro de tokens, refresh deduplicado en 401 y home provisorio ("Feed") con cierre de sesión. |
 
 ## Deuda técnica / pendientes
 

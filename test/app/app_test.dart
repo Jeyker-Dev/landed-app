@@ -3,12 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:landed/app/app.dart';
 import 'package:landed/app/theme.dart';
+import 'package:landed/core/network/providers.dart';
+
+import '../fakes.dart';
 
 void main() {
-  testWidgets('LandedApp shows the home screen with the Tower theme', (
+  testWidgets('LandedApp boots with the Tower theme and auth router', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: LandedApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          tokenStoreProvider.overrideWithValue(InMemoryTokenStore()),
+          authGatewayProvider.overrideWithValue(FakeAuthGateway()),
+        ],
+        child: const LandedApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
     expect(find.text('Landed'), findsOneWidget);
     expect(find.text('Stop searching. Start landing.'), findsOneWidget);

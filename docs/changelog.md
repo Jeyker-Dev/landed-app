@@ -2,6 +2,8 @@
 
 ## 2026-11-28
 
+- Login contra `landed-api` (`POST /auth/token`, `/auth/refresh`, `/auth/logout`): dominio y puertos en `lib/features/auth/`, `SecureTokenStore` con `flutter_secure_storage`, cliente `Dio` con `AuthInterceptor` y `TokenRefresher` deduplicado ante 401, `AuthController`, `LoginScreen` con tema Torre de control, `go_router` (`/splash`, `/login`, `/`), home mínimo "Feed" con "Cerrar sesión" y `API_BASE_URL` por `--dart-define`.
+- Tests unitarios y de widgets con fakes en memoria para gateway HTTP, refresh concurrente, interceptor 401, controlador y flujo completo de login/logout.
 - App Flutter para Android en la raíz del repo, con Riverpod, el tema "Torre de control" (`lib/app/theme.dart`) y una pantalla de inicio provisoria.
 - Tests del tema que fijan los hex de `stitch-design.md` y el mínimo de 12px, y test de humo de la app.
 - CI de GitHub Actions con `dart format`, `flutter analyze` y `flutter test`.
