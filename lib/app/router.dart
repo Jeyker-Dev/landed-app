@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/domain/auth.dart';
 import '../features/auth/presentation/auth_controller.dart';
 import '../features/auth/presentation/login_screen.dart';
+import '../features/profile/presentation/forwarding_address_card.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final auth = ValueNotifier<AsyncValue<AuthStatus>>(
@@ -52,14 +53,19 @@ class _FeedHomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Feed')),
       body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: OutlinedButton(
-              onPressed: () =>
-                  ref.read(authControllerProvider.notifier).logout(),
-              child: const Text('Cerrar sesión'),
-            ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const ForwardingAddressCard(),
+              const SizedBox(height: 24),
+              OutlinedButton(
+                onPressed: () =>
+                    ref.read(authControllerProvider.notifier).logout(),
+                child: const Text('Cerrar sesión'),
+              ),
+            ],
           ),
         ),
       ),

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30
+
+- Dirección de reenvío en el home provisorio (`lib/features/profile/`): dominio (`UserProfile`, `ProfileGateway`), `HttpProfileGateway` sobre `GET /users/me` usando `apiClientProvider`, `userProfileProvider` y `ForwardingAddressCard` con dirección seleccionable en `TowerText.board`, copia al portapapeles (`SnackBar` "Address copied") y estados de carga y error con botón `Retry`.
+- Tests unitarios para `HttpProfileGateway` y tests de widgets para `ForwardingAddressCard` (carga, dirección, copia al portapapeles, error y reintento).
+
 ## 2026-11-28
 
 - Login contra `landed-api` (`POST /auth/token`, `/auth/refresh`, `/auth/logout`): dominio y puertos en `lib/features/auth/`, `SecureTokenStore` con `flutter_secure_storage`, cliente `Dio` con `AuthInterceptor` y `TokenRefresher` deduplicado ante 401, `AuthController`, `LoginScreen` con tema Torre de control, `go_router` (`/splash`, `/login`, `/`), home mínimo "Feed" con "Cerrar sesión" y `API_BASE_URL` por `--dart-define`.

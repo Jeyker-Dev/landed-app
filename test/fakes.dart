@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:landed/features/auth/domain/auth.dart';
+import 'package:landed/features/profile/domain/profile.dart';
 
 class InMemoryTokenStore implements TokenStore {
   InMemoryTokenStore([this.tokens]);
@@ -61,5 +62,23 @@ class FakeAuthGateway implements AuthGateway {
   Future<void> logout(String refreshToken) async {
     loggedOut.add(refreshToken);
     if (logoutFailure != null) throw logoutFailure!;
+  }
+}
+
+class FakeProfileGateway implements ProfileGateway {
+  Completer<void>? gate;
+  Object? failure;
+  int calls = 0;
+  UserProfile profile = const UserProfile(
+    email: 'jeyker@example.com',
+    inboundEmail: 'jeyker.8f3k2q0x1m@in.landed.local',
+  );
+
+  @override
+  Future<UserProfile> fetchProfile() async {
+    calls++;
+    await gate?.future;
+    if (failure != null) throw failure!;
+    return profile;
   }
 }

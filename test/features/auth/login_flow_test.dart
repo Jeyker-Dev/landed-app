@@ -11,6 +11,7 @@ import 'package:landed/app/theme.dart';
 import 'package:landed/core/network/providers.dart';
 import 'package:landed/features/auth/domain/auth.dart';
 import 'package:landed/features/auth/presentation/auth_controller.dart';
+import 'package:landed/features/profile/presentation/profile_provider.dart';
 
 import '../../fakes.dart';
 
@@ -37,6 +38,7 @@ class _UnauthorizedAdapter implements HttpClientAdapter {
 void main() {
   late InMemoryTokenStore store;
   late FakeAuthGateway gateway;
+  late FakeProfileGateway profileGateway;
 
   Future<ProviderContainer> pumpApp(WidgetTester tester) async {
     await tester.pumpWidget(
@@ -44,6 +46,7 @@ void main() {
         overrides: [
           tokenStoreProvider.overrideWithValue(store),
           authGatewayProvider.overrideWithValue(gateway),
+          profileGatewayProvider.overrideWithValue(profileGateway),
         ],
         child: const LandedApp(),
       ),
@@ -68,6 +71,7 @@ void main() {
   setUp(() {
     store = InMemoryTokenStore();
     gateway = FakeAuthGateway();
+    profileGateway = FakeProfileGateway();
   });
 
   testWidgets('shows splash while session is being read', (tester) async {
@@ -134,6 +138,8 @@ void main() {
     expect(store.tokens?.refreshToken, 'refresh-1');
     expect(container.read(authControllerProvider).value, AuthStatus.signedIn);
     expect(find.text('Feed'), findsOneWidget);
+    expect(find.text('Your forwarding address'), findsOneWidget);
+    expect(find.text('jeyker.8f3k2q0x1m@in.landed.local'), findsOneWidget);
     expect(find.text('Cerrar sesión'), findsOneWidget);
   });
 
